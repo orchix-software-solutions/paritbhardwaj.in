@@ -28,6 +28,7 @@ const companies: {
     dates: "2023 — 2024",
     span: ["2023-05", "2024-09"],
     logo: "/logo-aican.webp",
+    href: "https://aican.co.in/",
   },
   {
     name: "BrightIntern",

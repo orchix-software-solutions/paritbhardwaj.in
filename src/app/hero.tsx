@@ -101,7 +101,7 @@ export default function Hero() {
           className="text-[#e8823a]"
         />
         <BlurIn
-          text="shipping a multi-platform e-commerce marketplace."
+          text="shipping an eBay-style marketplace where anyone can buy and sell."
           from={40}
           delay={0.7 + 26 * 0.08}
         />
