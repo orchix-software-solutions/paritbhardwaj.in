@@ -12,14 +12,34 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 // Runs before paint: saved choice wins, otherwise follow the OS setting. Avoids a flash of the wrong theme.
 const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}`;
 
-const title = "Parit Bhardwaj - Senior AI & Full Stack Engineer";
+const title = "Parit Bhardwaj - Full Stack TypeScript & AI Engineer";
 const description =
-  "I'm Parit Bhardwaj, a senior AI & full stack engineer. I build beautiful products, from the first idea to launch day.";
+  "I'm Parit Bhardwaj, a full stack TypeScript engineer. 4 years building and leading SaaS products end to end, from Next.js and Node to LLM features in production.";
+
+// Person schema: lets Google tie name searches to this site and the linked profiles.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Parit Bhardwaj",
+  url: "https://paritbhardwaj.in",
+  image: "https://paritbhardwaj.in/avatar.png",
+  jobTitle: "Full Stack TypeScript & AI Engineer",
+  description,
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  knowsAbout: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "Redis", "LLM integration", "React Native"],
+  sameAs: [
+    "https://www.linkedin.com/in/paritbhardwaj/",
+    "https://x.com/whynotparit",
+    "https://github.com/paritbhardwaj019",
+  ],
+};
 
 // og:image and twitter:image come from opengraph-image.png / twitter-image.png in this folder
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paritbhardwaj.in"),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
@@ -39,6 +59,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className="font-mono">
         {/* <Loader /> */}
