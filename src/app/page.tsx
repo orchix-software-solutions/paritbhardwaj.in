@@ -60,15 +60,24 @@ function experience() {
 }
 
 // ponytail: placeholder sections; swap in real content.
-const sections: { id: string; title: string; items?: string[] }[] = [
-  { id: "work", title: "Work" },
-  { id: "side-projects", title: "Side projects" },
+const sections: { id: string; title: string; items?: { title: string; note?: string; href?: string }[] }[] = [
+  {
+    id: "work",
+    title: "Work",
+    items: [
+      {
+        title: "Cherry",
+        note: "Bug reports with console and network logs, in one link",
+        href: "https://www.trycherry.site",
+      },
+    ],
+  },
   {
     id: "articles",
     title: "Articles",
     items: [
-      "How to learn & master a new skill under a week with Claude",
-      "How I Passed the AZ-400 Azure DevOps Engineer Exam With No Prior Cloud Certification",
+      { title: "How to learn & master a new skill under a week with Claude" },
+      { title: "How I Passed the AZ-400 Azure DevOps Engineer Exam With No Prior Cloud Certification" },
     ],
   },
   { id: "about", title: "About" },
@@ -143,11 +152,27 @@ export default function Home() {
               <ul className="mt-6">
                 {s.items.map((item) => (
                   <li
-                    key={item}
+                    key={item.title}
                     className="flex items-baseline justify-between gap-4 border-b border-dashed border-rail py-4 last:border-b-0"
                   >
-                    <span className="font-serif text-2xl tracking-tight">{item}</span>
-                    <span className="shrink-0 text-xs text-muted">Soon</span>
+                    <div>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-serif text-2xl tracking-tight underline-offset-4 hover:underline"
+                        >
+                          {item.title}
+                        </a>
+                      ) : (
+                        <span className="font-serif text-2xl tracking-tight">{item.title}</span>
+                      )}
+                      {item.note && <p className="mt-1 text-xs text-muted">{item.note}</p>}
+                    </div>
+                    <span className="shrink-0 text-xs text-muted">
+                      {item.href ? new URL(item.href).hostname : "Soon"}
+                    </span>
                   </li>
                 ))}
               </ul>
