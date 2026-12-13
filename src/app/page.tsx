@@ -67,7 +67,6 @@ const sections: {
   id: string;
   title: string;
   items?: { title: string; note?: string; href?: string }[];
-  body?: string[]; // paragraphs, for a section that is prose and not a list
 }[] = [
   {
     id: "work",
@@ -90,15 +89,6 @@ const sections: {
       },
       { title: "How to learn & master a new skill under a week with Claude" },
       { title: "How I Passed the AZ-400 Azure DevOps Engineer Exam With No Prior Cloud Certification" },
-    ],
-  },
-  {
-    id: "about",
-    title: "About me",
-    body: [
-      "I'm a full stack engineer in Delhi. I build SaaS products end to end in TypeScript: Next.js on the front, Node behind it, Postgres or MongoDB underneath, and whatever cloud work it takes to keep it running.",
-      "At Albearoti I led a 6-person team that launched Bazark, an Arabic-first marketplace for Saudi Arabia with live auctions and escrow checkout. Before that I built software for manufacturing businesses at AICAN.",
-      "I also build my own products. Cherry is the latest: a Chrome extension that turns a bug into one link, with the recording, console logs and network requests attached.",
     ],
   },
 ];
@@ -216,12 +206,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            ) : s.body ? (
-              <div className="mt-6 max-w-xl space-y-4 font-serif text-lg leading-snug text-muted">
-                {s.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
             ) : (
               <p className="mt-3 text-sm text-muted">Coming soon.</p>
             )}
