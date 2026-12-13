@@ -86,25 +86,9 @@ export default function Hero() {
       </p>
 
       <p className="mt-4 max-w-xl font-serif text-lg leading-snug text-muted italic sm:text-xl">
-        <BlurIn
-          text="4 years building and leading SaaS products end to end with Next.js, Node, Postgres, MongoDB, Redis queues and LLM features."
-          from={40}
-          delay={0.7}
-        />
-        <br />
-        {/* delays continue the word-by-word stagger: 0.7 + words before * 0.08 */}
-        <BlurIn text="Most recently I" from={40} delay={0.7 + 20 * 0.08} />
-        <BlurIn
-          text="led the team"
-          from={40}
-          delay={0.7 + 23 * 0.08}
-          className="text-[#e8823a]"
-        />
-        <BlurIn
-          text="shipping an eBay-style marketplace where anyone can buy and sell."
-          from={40}
-          delay={0.7 + 26 * 0.08}
-        />
+        {/* delay continues the word-by-word stagger: 0.7 + words before * 0.08 */}
+        <BlurIn text="I've spent 4 years building SaaS products for early-stage startups, and I like" from={40} delay={0.7} />
+        <BlurIn text="owning them end to end." from={40} delay={0.7 + 13 * 0.08} className="text-[#e8823a]" />
       </p>
 
       {/* glowing-border button (btn-beam in globals.css) */}
