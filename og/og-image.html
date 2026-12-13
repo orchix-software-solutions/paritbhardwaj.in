@@ -29,47 +29,18 @@
   .column { left: 48px; right: 48px; top: 0; bottom: 0; background: #fff; border-left: 1px dashed var(--rail); border-right: 1px dashed var(--rail); }
 
   /* left column */
-  .text { left: 100px; top: 128px; }
+  .text { left: 100px; top: 150px; width: 900px; }
   h1 {
     font-family: "Instrument Serif", serif;
     font-weight: 400;
-    font-size: 88px;
+    font-size: 112px;
     line-height: 1;
     letter-spacing: -0.02em;
   }
-  h2 { font-size: 23px; font-weight: 500; font-style: italic; margin-top: 18px; letter-spacing: -0.01em; }
-  .rule { width: 44px; height: 3px; background: var(--skin); border-radius: 2px; margin: 22px 0; }
-  .card {
-    display: inline-flex;
-    align-items: center;
-    padding: 14px 24px;
-    background: #fff;
-    border: 1px solid #efe4dc;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(120, 70, 40, .08);
-  }
-  .card { max-width: 540px; }
-  p { font-family: "Instrument Serif", serif; font-style: italic; font-size: 21px; line-height: 1.35; color: var(--muted); }
+  h2 { font-size: 28px; font-weight: 500; font-style: italic; margin-top: 18px; letter-spacing: -0.01em; }
+  .rule { width: 44px; height: 3px; background: var(--skin); border-radius: 2px; margin: 30px 0; }
+  p { font-family: "Instrument Serif", serif; font-style: italic; font-size: 38px; line-height: 1.25; color: var(--muted); }
   p b { font-weight: 400; color: var(--ink); }
-
-  /* right side */
-  .main { left: 690px; top: 100px; width: 420px; filter: drop-shadow(0 24px 34px rgba(120, 70, 40, .22)); }
-
-  .tags { display: flex; gap: 10px; margin-top: 20px; }
-  .tags span {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: #fff;
-    border: 1px solid #efe4dc;
-  }
-  .tags img { width: 24px; height: 24px; }
-  .tags img.wide { width: 34px; height: 34px; }
-  .note { left: 1000px; top: 34px; font-size: 17px; color: var(--skin); line-height: 1; transform: rotate(5deg); }
-  svg.arrows { position: absolute; left: 0; top: 0; overflow: visible; }
-  svg.arrows path { fill: none; stroke: var(--skin); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -78,21 +49,8 @@
     <h1>Parit Bhardwaj</h1>
     <h2>Senior AI &amp; Full Stack Engineer</h2>
     <div class="rule"></div>
-    <div class="card">
-      <p>&ldquo;<b>I build beautiful products, from the first idea to launch day.</b> AI&#8209;powered features, polished interfaces and the solid backends behind them, designed, built and shipped end to end.&rdquo;</p>
-    </div>
-    <div class="tags">
-      <span><img src="icons/nextdotjs.svg" alt="Next.js"></span><span><img src="icons/typescript.svg" alt="TypeScript"></span><span><img src="icons/nodedotjs.svg" alt="Node.js"></span><span><img src="icons/nestjs.svg" alt="NestJS"></span><span><img class="wide" src="icons/go.svg" alt="Go"></span><span><img src="icons/python.svg" alt="Python"></span><span><img src="icons/postgresql.svg" alt="PostgreSQL"></span><span><img src="icons/claude.svg" alt="Claude"></span>
-    </div>
+    <p>I&rsquo;ve spent 4 years building SaaS products for early&#8209;stage startups, and I like <b>owning them end to end.</b></p>
   </div>
 
-  <img class="abs main" src="smile.png" alt="">
-
-
-  <div class="abs note">yep, that's me</div>
-  <svg class="arrows" width="1200" height="630">
-    <path d="M1018 64 Q 978 74, 986 110"/>
-    <path d="M988.9 99.4 L986 110 L978.9 101.6"/>
-  </svg>
 </body>
 </html>
