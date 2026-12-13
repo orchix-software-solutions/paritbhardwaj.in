@@ -1,5 +1,8 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import Hero from "./hero";
+import Likes from "./likes";
 import { GithubGraph } from "./github-graph";
 import { Reveal } from "./smooth-scroll";
 import Technologies from "./technologies";
@@ -81,6 +84,10 @@ const sections: {
     id: "articles",
     title: "Articles",
     items: [
+      {
+        title: "The Complete HIPAA Guide for Software Engineers",
+        href: "/blog/hipaa-guide-for-software-engineers",
+      },
       { title: "How to learn & master a new skill under a week with Claude" },
       { title: "How I Passed the AZ-400 Azure DevOps Engineer Exam With No Prior Cloud Certification" },
     ],
@@ -169,7 +176,11 @@ export default function Home() {
                     className="flex items-baseline justify-between gap-4 border-b border-dashed border-rail py-4 last:border-b-0"
                   >
                     <div>
-                      {item.href ? (
+                      {item.href?.startsWith("/") ? (
+                        <Link href={item.href} className="font-serif text-2xl tracking-tight underline-offset-4 hover:underline">
+                          {item.title}
+                        </Link>
+                      ) : item.href ? (
                         <a
                           href={item.href}
                           target="_blank"
@@ -183,7 +194,14 @@ export default function Home() {
                       )}
                       {item.note && <p className="mt-1 text-xs text-muted">{item.note}</p>}
                     </div>
-                    {item.href ? (
+                    {item.href?.startsWith("/") ? (
+                      <span className="flex shrink-0 items-center gap-3">
+                        <Likes slug={item.href.split("/").pop()!} />
+                        <Link href={item.href} aria-label={`Read ${item.title}`} className="text-muted hover:text-fg">
+                          <ArrowUpRight className="size-4" aria-hidden />
+                        </Link>
+                      </span>
+                    ) : item.href ? (
                       <a
                         href={item.href}
                         target="_blank"
