@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Player from "./player";
+import Player from "../player";
 
 const title = "Molle";
 const description =
@@ -30,7 +30,7 @@ export default function Molle() {
         <p className="mt-4 text-sm leading-relaxed text-muted">{description}</p>
       </header>
       <section className="mt-8">
-        <Player />
+        <Player name={title} slug="molle" />
       </section>
     </main>
   );

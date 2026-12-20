@@ -58,6 +58,25 @@ const sections: {
           { name: "Expo", slug: "expo", mono: true },
         ],
       },
+      {
+        title: "WareFlow",
+        note: "Inventory and operations platform for manufacturers",
+        description:
+          "One place for a manufacturer's whole operation: a typed item catalogue, stock across warehouses on a single ledger, bills of materials, purchase orders with quality-checked goods receipts, quotations and sales orders, and roles with a per-area permission grid. Every company's data is isolated with Postgres row-level security.",
+        github: "https://github.com/orchix-software-solutions/wareflow",
+        video: "/work/wareflow",
+        image: "/work/wareflow.jpg",
+        stack: [
+          { name: "Next.js", slug: "nextdotjs", mono: true },
+          { name: "React", slug: "react" },
+          { name: "TypeScript", slug: "typescript" },
+          { name: "Tailwind CSS", slug: "tailwindcss" },
+          { name: "Bun", slug: "bun", mono: true },
+          { name: "Fastify", slug: "fastify", mono: true },
+          { name: "PostgreSQL", slug: "postgresql" },
+          { name: "Drizzle", slug: "drizzle", mono: true },
+        ],
+      },
     ],
   },
   {

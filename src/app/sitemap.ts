@@ -5,5 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://paritbhardwaj.in", lastModified: new Date() },
     { url: "https://paritbhardwaj.in/blog/hipaa-guide-for-software-engineers", lastModified: "2026-12-13" },
     { url: "https://paritbhardwaj.in/work/molle", lastModified: "2026-12-20" },
+    { url: "https://paritbhardwaj.in/work/wareflow", lastModified: "2026-12-20" },
   ];
 }
