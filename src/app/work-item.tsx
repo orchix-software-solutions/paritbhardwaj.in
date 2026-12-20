@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, Globe, Play } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 
@@ -11,6 +12,8 @@ export type WorkItemData = {
   github?: string;
   live?: string;
   video?: string; // internal page with the walkthrough video
+  image?: string; // small screenshot, 960x575
+  stack?: { name: string; slug: string; mono?: boolean }[]; // logos from public/tech
 };
 
 const btn =
@@ -32,16 +35,40 @@ export default function WorkItem({ item }: { item: WorkItemData }) {
   return (
     <li className="border-b border-dashed border-rail py-4 last:border-b-0">
       <div className="flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls={panelId}
-          className="text-left"
-        >
-          <span className="font-serif text-2xl tracking-tight">{item.title}</span>
-          {item.note && <span className="mt-1 block text-xs text-muted">{item.note}</span>}
-        </button>
+        <div className="flex min-w-0 items-center gap-4">
+          {item.image && (
+            <Image
+              src={item.image}
+              alt={`${item.title} screenshot`}
+              width={960}
+              height={575}
+              sizes="112px"
+              className="hidden h-[67px] w-28 shrink-0 rounded-lg border border-rail object-cover object-top sm:block"
+            />
+          )}
+          <div className="min-w-0">
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls={panelId}
+              className="text-left"
+            >
+              <span className="font-serif text-2xl tracking-tight">{item.title}</span>
+              {item.note && <span className="mt-1 block text-xs text-muted">{item.note}</span>}
+            </button>
+            {item.stack && (
+              <ul className="mt-2 flex flex-wrap items-center gap-2" aria-label={`${item.title} tech stack`}>
+                {item.stack.map((t) => (
+                  <li key={t.slug} title={t.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/tech/${t.slug}.svg`} alt={t.name} className={`size-4 ${t.mono ? "dark:invert" : ""}`} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
         <div className="flex shrink-0 items-center gap-2">
           {item.github && (
             <a href={item.github} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} on GitHub`} className={btn}>
