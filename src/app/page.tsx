@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Hero from "./hero";
@@ -6,62 +5,9 @@ import Likes from "./likes";
 import { GithubGraph } from "./github-graph";
 import { Reveal } from "./smooth-scroll";
 import Technologies from "./technologies";
+import ExperienceItem from "./experience-item";
+import { companies, experience } from "./experience-data";
 import WorkItem, { type WorkItemData } from "./work-item";
-
-// From the Professional Experience section on paritbhardwaj.in, most recent first.
-const companies: {
-  name: string;
-  role: string;
-  dates: string;
-  span: [string, string]; // first and last month worked, "YYYY-MM"
-  logo: string;
-  logoTile?: boolean; // logo is already a full coloured tile, so no white backing
-  href?: string;
-}[] = [
-  {
-    name: "Albearoti Solutions",
-    role: "Team Lead / Full Stack Engineer",
-    dates: "2024 — 2026",
-    span: ["2024-10", "2026-08"],
-    logo: "/logo-albearoti.jpg",
-    href: "https://www.albearoti.com/",
-  },
-  {
-    name: "AICAN Private Limited",
-    role: "Software Development Engineer",
-    dates: "2023 — 2024",
-    span: ["2023-05", "2024-09"],
-    logo: "/logo-aican.webp",
-    href: "https://aican.co.in/",
-  },
-  {
-    name: "BrightIntern",
-    role: "Frontend Development Intern",
-    dates: "2023",
-    span: ["2023-02", "2023-05"],
-    logo: "/logo-bright-intern.png",
-  },
-  {
-    name: "Microelectronics",
-    role: "Web Developer",
-    dates: "2021",
-    span: ["2021-06", "2021-12"],
-    logo: "/logo-microelectronics.svg",
-    logoTile: true,
-  },
-];
-
-// Total months worked, counting overlapping months once, e.g. "4 years 2 months".
-function experience() {
-  const index = (ym: string) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7));
-  const months = new Set<number>();
-  for (const { span } of companies) {
-    for (let i = index(span[0]); i <= index(span[1]); i++) months.add(i);
-  }
-  const years = Math.floor(months.size / 12);
-  const rest = months.size % 12;
-  return [years && `${years} year${years > 1 ? "s" : ""}`, rest && `${rest} month${rest > 1 ? "s" : ""}`].filter(Boolean).join(" ");
-}
 
 // ponytail: placeholder sections; swap in real content.
 const sections: {
@@ -150,33 +96,7 @@ export default function Home() {
           </div>
           <ul className="mt-6">
             {companies.map((c) => (
-              <li key={c.name} className="flex items-center justify-between gap-4 border-b border-dashed border-rail py-4 last:border-b-0">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src={c.logo}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className={`size-12 shrink-0 rounded-lg object-contain ${c.logoTile ? "" : "border border-rail bg-white p-1"}`}
-                  />
-                  <div>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-serif text-2xl tracking-tight underline-offset-4 hover:underline"
-                      >
-                        {c.name}
-                      </a>
-                    ) : (
-                      <span className="font-serif text-2xl tracking-tight">{c.name}</span>
-                    )}
-                    <p className="mt-1 text-xs text-muted">{c.role}</p>
-                  </div>
-                </div>
-                <span className="shrink-0 text-xs text-muted tabular-nums">{c.dates}</span>
-              </li>
+              <ExperienceItem key={c.name} c={c} />
             ))}
           </ul>
         </Reveal>

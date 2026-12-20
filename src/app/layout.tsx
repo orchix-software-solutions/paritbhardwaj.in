@@ -4,6 +4,8 @@ import Script from "next/script";
 import "./globals.css";
 import { MotionProvider, ScrollProgress, SmoothScroll } from "./smooth-scroll";
 // import Loader from "./loader";
+import ResumeButton from "./resume-button";
+import ResumeSheet from "./resume-sheet";
 import ThemeToggle from "./theme-toggle";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
@@ -70,13 +72,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto min-h-dvh max-w-2xl border-x border-dashed border-rail bg-bg">
           <MotionProvider>
             <SmoothScroll />
-            <header className="sticky top-0 z-10 flex items-center justify-end bg-bg/80 px-5 py-3 backdrop-blur sm:px-8">
+            <header className="sticky top-0 z-10 flex items-center justify-end gap-2 bg-bg/80 px-5 py-3 backdrop-blur sm:px-8">
+              <ResumeButton />
               <ThemeToggle />
               <ScrollProgress />
             </header>
             {children}
           </MotionProvider>
         </div>
+        <ResumeSheet />
         {/* oneko: pixel cat that chases the cursor (github.com/adryd325/oneko.js), same as paritbhardwaj.in */}
         <Script src="/oneko.js" data-cat="/oneko.gif" strategy="lazyOnload" />
       </body>

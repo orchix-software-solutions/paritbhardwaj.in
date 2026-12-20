@@ -186,3 +186,33 @@ body {
 .post td code {
   font-size: 1em;
 }
+
+/* Resume: the Resume button adds html.printing-resume, so printing shows only the hidden sheet (resume-sheet.tsx)
+   as one A4 page. Ordinary printing (Ctrl+P on any page) is unaffected. */
+@page resume {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html.printing-resume body {
+    background: #fff !important;
+  }
+  html.printing-resume body > :not(.resume-print) {
+    display: none !important;
+  }
+  html.printing-resume .resume-print {
+    display: block !important;
+  }
+  .resume {
+    page: resume;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    padding: 12mm 14mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .resume-role {
+    break-inside: avoid;
+  }
+}
