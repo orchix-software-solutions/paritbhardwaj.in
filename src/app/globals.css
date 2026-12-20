@@ -216,3 +216,20 @@ body {
     break-inside: avoid;
   }
 }
+
+/* Vidstack player (work/molle): site colours, font and border instead of the stock theme. */
+.site-player {
+  --video-border: 1px solid var(--rail);
+  --video-border-radius: 12px;
+  --video-bg: var(--bg);
+  --media-brand: #e8823a;
+  --video-font-family: var(--font-mono); /* the video layout derives --media-font-family from this */
+  --media-focus-ring: 0 0 0 3px rgb(232 130 58 / 0.35);
+  --media-slider-track-fill-bg: #e8823a;
+  --media-tooltip-bg-color: #141110;
+  --media-menu-bg: #141110;
+}
+/* stock layout darkens the top edge too; keep only a soft fade behind the controls */
+.site-player .vds-video-layout .vds-controls[data-visible] {
+  background-image: linear-gradient(to top, rgb(12 11 10 / 0.5), transparent 22%);
+}

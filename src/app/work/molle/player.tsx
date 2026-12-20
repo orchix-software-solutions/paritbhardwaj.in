@@ -13,7 +13,7 @@ export default function Player() {
       src={{ src: "/work/molle-walkthrough.mp4", type: "video/mp4" }}
       aspectRatio="1920/1248"
       playsInline
-      className="overflow-hidden rounded-xl border border-rail"
+      className="site-player"
     >
       <MediaProvider>
         <Poster className="vds-poster" src="/work/molle-walkthrough.jpg" alt="Molle walkthrough" />

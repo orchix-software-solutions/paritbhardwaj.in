@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { Inter } from "next/font/google";
 import { companies } from "./experience-data";
 
@@ -90,12 +91,13 @@ export default function ResumeSheet() {
         <Section title="Projects">
           {projects.map((p) => (
             <div key={p.name} className="mt-[6px] first:mt-0">
-              <p className="text-[#141110]">
-                <span className="font-semibold">{p.name}</span> ·{" "}
-                <a href={p.url} className="text-[#e8823a] no-underline">
-                  {p.host}
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-semibold text-[#141110]">{p.name}</p>
+                {/* link icon on the right, like the dates on the experience rows; still a clickable link in the PDF */}
+                <a href={p.url} aria-label={`${p.name}: ${p.host}`} className="shrink-0 text-[#e8823a]">
+                  <ExternalLink className="size-[13px]" strokeWidth={2} aria-hidden="true" />
                 </a>
-              </p>
+              </div>
               <p>{p.text}</p>
               <p className="text-[#8c7b70]">{p.stack}</p>
             </div>
