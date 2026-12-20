@@ -6,6 +6,7 @@ import Likes from "./likes";
 import { GithubGraph } from "./github-graph";
 import { Reveal } from "./smooth-scroll";
 import Technologies from "./technologies";
+import WorkItem, { type WorkItemData } from "./work-item";
 
 // From the Professional Experience section on paritbhardwaj.in, most recent first.
 const companies: {
@@ -66,7 +67,7 @@ function experience() {
 const sections: {
   id: string;
   title: string;
-  items?: { title: string; note?: string; href?: string }[];
+  items?: ({ title: string; note?: string; href?: string } & WorkItemData)[];
 }[] = [
   {
     id: "work",
@@ -75,7 +76,17 @@ const sections: {
       {
         title: "Cherry",
         note: "Bug reports with console and network logs, in one link",
-        href: "https://www.trycherry.site",
+        description:
+          "Bug reports without the back-and-forth. Cherry records the screen together with the console logs and network requests, and shares all of it as one link, so a developer can see exactly what happened and reproduce the bug.",
+        github: "https://github.com/paritbhardwaj019/cherrydev",
+        live: "https://www.trycherry.site",
+      },
+      {
+        title: "Molle",
+        note: "Events discovery, ticketing and hosting platform for India",
+        description:
+          "People discover concerts, comedy nights and meetups in their city, book tickets and chat with hosts. Hosts run events with invite-only applications, QR check-in and analytics, affiliates earn by sharing referral links, and admins manage KYC, cities and content.",
+        video: "/work/molle",
       },
     ],
   },
@@ -160,7 +171,7 @@ export default function Home() {
             <h2 className="font-serif text-4xl tracking-tight">{s.title}</h2>
             {s.items ? (
               <ul className="mt-6">
-                {s.items.map((item) => (
+                {s.items.map((item) => item.description ? <WorkItem key={item.title} item={item} /> : (
                   <li
                     key={item.title}
                     className="flex items-baseline justify-between gap-4 border-b border-dashed border-rail py-4 last:border-b-0"
