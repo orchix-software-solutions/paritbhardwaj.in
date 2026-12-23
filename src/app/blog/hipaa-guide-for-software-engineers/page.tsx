@@ -10,6 +10,7 @@ const title = "The Complete HIPAA Guide for Software Engineers";
 const description =
   "HIPAA explained in plain words for engineers: PHI, the three rules, BAAs, breaches, and the 12 habits that cover the engineering side.";
 const published = "2026-12-13";
+const modified = "2026-12-23";
 const minutes = Math.round(wordCount / 220);
 
 // og:image and twitter:image come from opengraph-image.png / twitter-image.png in this folder
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     siteName: "Parit Bhardwaj",
     locale: "en_US",
     publishedTime: published,
+    modifiedTime: modified,
     authors: ["Parit Bhardwaj"],
     tags: ["HIPAA", "Healthcare", "Software Engineering", "Security"],
   },
@@ -43,7 +45,7 @@ const articleJsonLd = {
   mainEntityOfPage: url,
   image: `${url}/opengraph-image.png`,
   datePublished: published,
-  dateModified: published,
+  dateModified: modified,
   wordCount,
   inLanguage: "en",
   author: { "@type": "Person", name: "Parit Bhardwaj", url: "https://paritbhardwaj.in" },

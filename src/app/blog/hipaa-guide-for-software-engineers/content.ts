@@ -5,6 +5,7 @@ export const html = `
 <p>When you go to the doctor, you tell them secrets. Where it hurts. What medicine you take. The doctor writes it all in a notebook.</p>
 <p>HIPAA is a US law that says: keep that notebook safe.</p>
 <p>Today the notebook is a database, and the people who build the database have to keep it safe too. That's us. I wrote this guide while getting ready to work on healthcare software, and I've kept it in plain words on purpose. The official text is long and written for lawyers. This is the version I wanted to read first.</p>
+<figure><img src="/blog/hipaa/notebook-to-database.svg" alt="A doctor's paper notebook with an arrow to a locked database: today the notebook is your database." width="640" height="320" loading="lazy" decoding="async"></figure>
 <p>One warning before we start. I'm an engineer and this is a learning guide, so treat it as a map and check the official source (hhs.gov/hipaa) before you make a legal decision.</p>
 <h2 id="what-hipaa-stands-for">What HIPAA stands for</h2>
 <p>Health Insurance Portability and Accountability Act. It became law in 1996.</p>
@@ -17,6 +18,7 @@ export const html = `
 <ol><li>Something about a person's health, their treatment, or the payment for it.</li><li>Something that tells you who the person is.</li></ol>
 <p>"Somebody has a toothache" is safe. We don't know who.</p>
 <p>"Riya Sharma has a toothache" is PHI. Now we do.</p>
+<figure><img src="/blog/hipaa/what-is-phi.svg" alt="Two overlapping circles, health information and who the person is. The overlap is PHI." width="640" height="340" loading="lazy" decoding="async"></figure>
 <p>Payment counts too. An insurance claim, or a name next to an appointment time, is PHI even with zero medical notes on it.</p>
 <h3 id="the-18-things-that-identify-a-person">The 18 things that identify a person</h3>
 <p>The law lists 18 identifiers. You don't need to memorise them. The idea is simple: anything that could point to one person.</p>
@@ -33,12 +35,14 @@ export const html = `
 <p>If you build software that patient data passes through, your company is a business associate. The government can fine it directly.</p>
 <p>HIPAA follows the data. An engineer in Delhi working on US patient records is working under HIPAA.</p>
 <h2 id="the-three-rules">The three rules</h2>
+<figure><img src="/blog/hipaa/three-rules.svg" alt="Three cards. Privacy: who is allowed to look. Security: how to lock it up. Breach: who to tell if it leaks." width="640" height="300" loading="lazy" decoding="async"></figure>
 <p><strong>The Privacy Rule</strong> says who may look. PHI can be used to treat the patient, to get paid, and to run the practice. Anything else needs the patient's permission.</p>
 <p>It also asks for <em>minimum necessary</em>: people see only what their job needs. The front desk books a visit, so they see the name and the time. They have no reason to open the X-ray notes.</p>
 <p><strong>The Security Rule</strong> says how to lock up ePHI. This is the rule engineers live in. More on it below.</p>
 <p><strong>The Breach Notification Rule</strong> says what happens when PHI gets out. You tell the patients, you tell the government, and for big leaks you tell the news media.</p>
 <h2 id="the-three-kinds-of-safeguards">The three kinds of safeguards</h2>
 <p>The Security Rule asks for protection at three levels. Think of a house.</p>
+<figure><img src="/blog/hipaa/house-of-safeguards.svg" alt="A house. The roof is administrative safeguards, rules for people. One room is physical safeguards. The other is technical safeguards, marked as your job." width="640" height="440" loading="lazy" decoding="async"></figure>
 <p><strong>Administrative safeguards</strong> are rules for people. Someone is in charge of security. The company writes down what could go wrong (a risk assessment). Staff get trained. Access is removed the day someone leaves.</p>
 <p><strong>Physical safeguards</strong> are rules for real things. Locked server rooms. Laptops that don't get left in cafés. Old drives wiped before they're thrown out.</p>
 <p><strong>Technical safeguards</strong> are rules for software. There are five, and they're your job.</p>
@@ -52,21 +56,25 @@ export const html = `
 <p>A BAA gives permission to handle the data, in exchange for promises:</p>
 <ul><li>use it only for the job you were hired to do</li><li>protect it properly</li><li>report any breach</li><li>return or destroy it when the contract ends</li></ul>
 <p>The promises pass down the chain. The software company signs a BAA with its cloud host, its email service, its error tracker, its AI provider.</p>
+<figure><img src="/blog/hipaa/baa-chain.svg" alt="Patient data passes from the patient to the dentist, to your app, then to cloud, email and AI vendors, with a signed BAA at each step after the dentist. An error tracker without a BAA gets no patient data." width="640" height="400" loading="lazy" decoding="async"></figure>
 <p>The rule to remember: patient data goes only to vendors who have signed a BAA, and the BAA is signed before the first record is sent. An error message counts as sending.</p>
 <h2 id="when-a-secret-gets-out">When a secret gets out</h2>
 <p>A breach is PHI seen or taken by someone who shouldn't have it. A hacked database. An email to the wrong patient. A stolen laptop.</p>
 <p>What the law asks:</p>
 <ol><li>Tell each affected patient without unreasonable delay, and within 60 days of discovering it.</li><li>Tell the US Department of Health and Human Services.</li><li>If 500 or more people are affected, tell the news media too.</li><li>If you're a business associate, tell the covered entity you work for.</li></ol>
 <p>There is one exception worth knowing. If the lost data was properly encrypted and the key wasn't lost with it, the data is unreadable, and it usually doesn't count as a reportable breach. A stolen laptop with full-disk encryption and a safe key is an incident to document. The same laptop left unlocked is a breach to report.</p>
+<figure><img src="/blog/hipaa/breach-or-not.svg" alt="A laptop is stolen. If it was encrypted and the key is safe, write it down; there is usually no breach to report. If not, tell patients within 60 days, the US government, and the news if 500 or more people are affected." width="640" height="465" loading="lazy" decoding="async"></figure>
 <p>That exception is the best argument for encrypting everything.</p>
 <p>Fines run from hundreds of dollars to more than a million a year, depending on how careless the company was.</p>
 <h2 id="hitech-in-one-paragraph">HITECH, in one paragraph</h2>
 <p>HITECH is a 2009 law that made HIPAA stricter. It made business associates directly responsible, added the breach notification rule, raised the fines, and created the encryption exception above. When a job posting says "HIPAA", it means both laws together.</p>
 <h2 id="what-engineers-actually-build">What engineers actually build</h2>
 <p>Twelve habits. An app that follows all of them has covered the engineering side.</p>
+<figure><img src="/blog/hipaa/safe-app.svg" alt="A browser talks over HTTPS to your server, which checks the login and role on every request, then to an encrypted database. The server writes an audit log and separate everyday logs with no names. The database has backups." width="640" height="430" loading="lazy" decoding="async"></figure>
 <ol><li><strong>Every person gets their own login.</strong> Shared accounts make the guest book useless.</li><li><strong>Strong sign-in.</strong> Hashed passwords and a second step, like a code on the phone.</li><li><strong>Roles, checked on the server.</strong> A hidden button protects nothing. The server reads the role from the session and refuses the request.</li><li><strong>Automatic log out.</strong> An unattended screen locks itself.</li><li><strong>Encrypt data in transit.</strong> HTTPS everywhere.</li><li><strong>Encrypt data at rest.</strong> Database, file storage, backups.</li><li><strong>Keep an audit log.</strong> Every view, change and export of a patient record gets a row: who, which patient, what, when. Rows can be added and never edited.</li><li><strong>Keep PHI out of everyday logs.</strong> Log <code>patient 5521</code>, never the name.</li><li><strong>Test with fake patients.</strong> Production data stays in production.</li><li><strong>Keep secrets out of the code.</strong> Keys and passwords live in a secrets manager.</li><li><strong>Use only vendors with a BAA.</strong> Hosting, email, SMS, analytics, error tracking, AI.</li><li><strong>Back up, and practise restoring.</strong> Losing the data is a failure too.</li></ol>
 <h3 id="two-kinds-of-logs">Two kinds of logs</h3>
 <p>Habits 7 and 8 look like they disagree. They're about different logs.</p>
+<figure><img src="/blog/hipaa/two-logs.svg" alt="The everyday log finds bugs, is read by many people and holds a patient number, never a name. The audit log proves who looked, and is locked away and never edited." width="640" height="360" loading="lazy" decoding="async"></figure>
 <p>Everyday logs help you find bugs. They spread to log files, monitoring tools and outside services, and many developers read them. Patient details don't belong there.</p>
 <p>The audit log proves who looked at which patient. It has to name the patient, so record the patient's ID. Keep it in your own protected database and treat it like the patient records themselves.</p>
 <pre><code>2026-12-13 10:42  user 17 (front desk)  VIEWED  patient 5521</code></pre>

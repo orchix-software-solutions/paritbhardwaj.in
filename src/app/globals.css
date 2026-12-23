@@ -161,6 +161,22 @@ body {
   background: none;
   font-size: 0.78rem;
 }
+/* hand-drawn diagrams from og/hipaa-diagrams.mjs; dark mode flips them the way Excalidraw does */
+.post figure {
+  margin-block: 2rem;
+}
+.post figure img {
+  width: 100%;
+  height: auto;
+}
+.dark .post figure img {
+  filter: invert(0.93) hue-rotate(180deg);
+}
+@media (max-width: 639px) {
+  .post figure {
+    margin-inline: -0.75rem;
+  }
+}
 /* wide tables scroll inside their own box instead of pushing the page sideways */
 .post .table {
   overflow-x: auto;
