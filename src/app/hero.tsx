@@ -81,14 +81,14 @@ export default function Hero() {
         <BlurIn text="Parit Bhardwaj" from={-48} delay={0.1} />
       </h1>
 
-      <p className="mt-4 text-base italic sm:text-lg">
-        <BlurIn text="Full Stack TypeScript & AI Engineer" from={40} delay={0.45} />
+      <p className="mt-4 text-sm font-medium sm:text-base">
+        <BlurIn text="Full-Stack & AI Engineer" from={40} delay={0.45} />
       </p>
 
-      <p className="mt-4 max-w-xl font-serif text-lg leading-snug text-muted italic sm:text-xl">
+      <p className="mt-4 max-w-lg font-serif text-2xl leading-snug tracking-tight text-muted">
         {/* delay continues the word-by-word stagger: 0.7 + words before * 0.08 */}
-        <BlurIn text="I've spent 4 years building SaaS products for early-stage startups, and I like" from={40} delay={0.7} />
-        <BlurIn text="owning them end to end." from={40} delay={0.7 + 13 * 0.08} className="text-[#e8823a]" />
+        <BlurIn text="For 4 years I've built SaaS products for startups, taking them from" from={40} delay={0.7} />
+        <BlurIn text="first commit to real users." from={40} delay={0.7 + 12 * 0.08} className="text-[#e8823a]" />
       </p>
 
       {/* glowing-border button (btn-beam in globals.css) */}

@@ -77,6 +77,23 @@ const sections: {
           { name: "Drizzle", slug: "drizzle", mono: true },
         ],
       },
+      {
+        title: "MRI Reconstruction",
+        note: "Faster MRI scans, rebuilt with and without AI",
+        description:
+          "Simulates brain scans taken 4x, 8x and 10x faster by skipping raw scanner data, then rebuilds each image four ways: zero-filled, compressed sensing, U-Net and VarNet. I trained both neural networks on a MacBook using the public M4Raw dataset. Tested on 90 scans from 30 people the models never saw, VarNet scored best every time, and its 10x faster scans beat 4x faster scans rebuilt without AI. A research project, not a medical device.",
+        github: "https://github.com/paritbhardwaj019/mri-recon",
+        image: "/work/mri-recon.jpg",
+        stack: [
+          { name: "Python", slug: "python" },
+          { name: "PyTorch", slug: "pytorch" },
+          { name: "FastAPI", slug: "fastapi" },
+          { name: "Next.js", slug: "nextdotjs", mono: true },
+          { name: "React", slug: "react" },
+          { name: "TypeScript", slug: "typescript" },
+          { name: "Tailwind CSS", slug: "tailwindcss" },
+        ],
+      },
     ],
   },
   {
