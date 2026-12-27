@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { MotionProvider, ScrollProgress, SmoothScroll } from "./smooth-scroll";
+import { MotionProvider, ScrollProgress } from "./smooth-scroll";
 // import Loader from "./loader";
 import ResumeButton from "./resume-button";
 import ResumeSheet from "./resume-sheet";
@@ -71,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* centred column with dashed side rails; the hatched body background shows outside it */}
         <div className="mx-auto min-h-dvh max-w-2xl border-x border-dashed border-rail bg-bg">
           <MotionProvider>
-            <SmoothScroll />
             <header className="sticky top-0 z-10 flex items-center justify-end gap-2 bg-bg/80 px-5 py-3 backdrop-blur sm:px-8">
               <ResumeButton />
               <ThemeToggle />

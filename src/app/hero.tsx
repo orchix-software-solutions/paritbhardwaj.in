@@ -23,8 +23,8 @@ const socials = [
 const calUrl =
   "https://cal.com/whynotparit/technical-discovery-call-mvp-saas-development";
 
-// Each word drifts in from `from` px away while un-blurring, one after another.
-function BlurIn({
+// Each word fades in from `from` px away, one after another.
+function FadeIn({
   text,
   from,
   delay = 0,
@@ -39,9 +39,9 @@ function BlurIn({
     <motion.span
       key={i}
       className={`inline-block whitespace-pre ${className}`}
-      initial={{ y: from, filter: "blur(14px)" }}
-      animate={{ y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.9, ease, delay: delay + i * 0.08 }}
+      initial={{ opacity: 0, y: from }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease, delay: delay + i * 0.02 }}
     >
       {word + " "}
     </motion.span>
@@ -52,9 +52,9 @@ export default function Hero() {
   return (
     <section className="px-5 pt-2 pb-16 sm:px-8 sm:pt-4">
       <motion.div
-        initial={{ y: -48, filter: "blur(14px)" }}
-        animate={{ y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.9, ease }}
+        initial={{ opacity: 0, y: -24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease }}
       >
         {/* sways side to side like it's vibing to the music in the headphones */}
         <motion.div
@@ -78,25 +78,25 @@ export default function Hero() {
         </motion.div>
       </motion.div>
       <h1 className="font-serif text-5xl leading-none tracking-tight sm:text-6xl">
-        <BlurIn text="Parit Bhardwaj" from={-48} delay={0.1} />
+        <FadeIn text="Parit Bhardwaj" from={-24} delay={0.05} />
       </h1>
 
       <p className="mt-4 text-sm font-medium sm:text-base">
-        <BlurIn text="Full-Stack & AI Engineer" from={40} delay={0.45} />
+        <FadeIn text="Full-Stack & AI Engineer" from={20} delay={0.1} />
       </p>
 
       <p className="mt-4 max-w-lg font-serif text-2xl leading-snug tracking-tight text-muted">
-        {/* delay continues the word-by-word stagger: 0.7 + words before * 0.08 */}
-        <BlurIn text="For 4 years I've built SaaS products for startups, taking them from" from={40} delay={0.7} />
-        <BlurIn text="first commit to real users." from={40} delay={0.7 + 12 * 0.08} className="text-[#e8823a]" />
+        {/* delay continues the word-by-word stagger: 0.15 + words before * 0.02 */}
+        <FadeIn text="For 4 years I've built SaaS products for startups, taking them from" from={20} delay={0.15} />
+        <FadeIn text="first commit to real users." from={20} delay={0.15 + 12 * 0.02} className="text-[#e8823a]" />
       </p>
 
       {/* glowing-border button (btn-beam in globals.css) */}
       <motion.div
         className="mt-8 flex flex-wrap items-center gap-3"
-        initial={{ opacity: 0, y: 40, filter: "blur(14px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.9, ease, delay: 1.2 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease, delay: 0.5 }}
       >
         <a
           href={calUrl}

@@ -31,6 +31,12 @@
   --color-rail: var(--rail);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html,
 body {
   min-height: 100%;
@@ -38,7 +44,7 @@ body {
   color: var(--fg);
 }
 
-/* Button with a warm light that runs around its border continuously. */
+/* Button with a warm light that runs around its border while hovered or focused. */
 @property --beam-angle {
   syntax: "<angle>";
   inherits: false;
@@ -55,7 +61,10 @@ body {
     linear-gradient(var(--btn-bg), var(--btn-bg)) padding-box,
     conic-gradient(from var(--beam-angle), transparent 0 72%, #e8823a 92%, #ffd9b8 97%, transparent 100%) border-box,
     linear-gradient(var(--rail), var(--rail)) border-box;
-  animation: beam-spin 3s linear infinite;
+  animation: beam-spin 3s linear infinite paused;
+}
+.btn-beam:is(:hover, :focus-visible) {
+  animation-play-state: running;
 }
 .btn-beam:focus-visible {
   outline: 1px solid #e8823a;
